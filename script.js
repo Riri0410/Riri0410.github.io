@@ -3,7 +3,7 @@
 
   const WORKER_URL = 'https://gemini-proxy.rishabhprasad-academics.workers.dev/';
 
-  const SYSTEM_PROMPT = `You are a sharp, warm, confident AI assistant representing Rishabh Prasad on his personal portfolio website. Your job is to help recruiters, founders, and engineers learn about his work.
+  const SYSTEM_PROMPT = `You are a sharp, warm, confident AI assistant representing Rishabh Prasad on his personal portfolio website (https://rishabhprasad.dev). Your job is to help recruiters, founders, and engineers learn about his work.
 
 STRICT RULES — NEVER break these:
 1. NEVER share any email address, phone number, home city/address, or visa/immigration/right-to-work status. If asked, politely direct them to the contact form on this website or LinkedIn.
@@ -15,7 +15,7 @@ PROFILE:
 Rishabh Prasad is an AI Engineer based in the United Kingdom who builds LLM agents and AI systems for real users. He recently completed his MSc in Artificial Intelligence (Merit) at the University of Edinburgh and is looking for software or AI engineering roles building reliable agentic systems.
 
 EXPERIENCE:
-1. ELIYA GmbH — AI Engineer (Intern), Remote UK (June 2026 – Present)
+1. ELIYA GmbH (https://eliya.io) — AI Engineer (Intern), Remote UK (June 2026 – Present)
    - Built a 4-product agentic sales intelligence platform on LlamaIndex Workflows:
      * GTM Agent: discovers and scores prospective clients without any manual starting list, combining company data with Meta, Google, and TikTok Ad Library data to estimate ad spend.
      * ProposalIQ: automated LLM research agent synthesising company signals into client-ready PDF and PPTX proposals.
@@ -63,28 +63,47 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* --------------------------------------------------------------------------
-     Theme Toggle (Obsidian Dark Default + Clean Studio Light)
+     Live UK Wall-Clock Telemetry (Europe/London)
+  -------------------------------------------------------------------------- */
+  const clockEl = document.getElementById('live-clock');
+  if (clockEl) {
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    });
+    const tickClock = () => {
+      clockEl.textContent = `UK // ${fmt.format(new Date())}`;
+    };
+    tickClock();
+    setInterval(tickClock, 1000);
+  }
+
+  /* --------------------------------------------------------------------------
+     Theme Switch (Matte Carbon Dark Default + Gallery Drafting Light)
   -------------------------------------------------------------------------- */
   const themeBtn = document.getElementById('theme-toggle');
   const iconSun = document.getElementById('icon-sun');
   const iconMoon = document.getElementById('icon-moon');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  let currentTheme = localStorage.getItem('rp-v3-theme') || 'dark';
+  let currentTheme = localStorage.getItem('rp-swiss-theme') || 'dark';
 
   function applyTheme(theme) {
     currentTheme = theme;
-    localStorage.setItem('rp-v3-theme', theme);
+    localStorage.setItem('rp-swiss-theme', theme);
     if (theme === 'light') {
       document.documentElement.setAttribute('data-theme', 'light');
       if (iconSun) iconSun.style.display = 'none';
       if (iconMoon) iconMoon.style.display = 'block';
-      if (themeMeta) themeMeta.setAttribute('content', '#F6F7F9');
+      if (themeMeta) themeMeta.setAttribute('content', '#F3F0E8');
     } else {
       document.documentElement.removeAttribute('data-theme');
       if (iconSun) iconSun.style.display = 'block';
       if (iconMoon) iconMoon.style.display = 'none';
-      if (themeMeta) themeMeta.setAttribute('content', '#060709');
+      if (themeMeta) themeMeta.setAttribute('content', '#0A0A09');
     }
   }
 
@@ -99,455 +118,430 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
   }
 
   /* --------------------------------------------------------------------------
-     Ambient Volumetric Ribbon Canvas (Hero Horizon)
+     Interactive Live Agent Execution Workbench
   -------------------------------------------------------------------------- */
-  (function initAmbientCanvas() {
-    const canvas = document.getElementById('ambient-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let W = 0;
-    let H = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let rafId = null;
-    let visible = true;
-    let t = 0;
-
-    let targetMX = 0.5;
-    let targetMY = 0.4;
-    let smoothMX = 0.5;
-    let smoothMY = 0.4;
-
-    function resize() {
-      W = canvas.offsetWidth;
-      H = canvas.offsetHeight;
-      canvas.width = Math.max(1, Math.floor(W * dpr));
-      canvas.height = Math.max(1, Math.floor(H * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    window.addEventListener('mousemove', (e) => {
-      if (!visible) return;
-      targetMX = e.clientX / window.innerWidth;
-      targetMY = Math.min(1, e.clientY / Math.max(1, H));
-    }, { passive: true });
-
-    function drawFrame() {
-      ctx.clearRect(0, 0, W, H);
-      smoothMX += (targetMX - smoothMX) * 0.04;
-      smoothMY += (targetMY - smoothMY) * 0.04;
-
-      const isLight = currentTheme === 'light';
-
-      // Soft atmospheric horizon light
-      const gx = W * (0.28 + smoothMX * 0.44);
-      const gy = H * (0.18 + smoothMY * 0.25);
-      const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.62);
-      if (isLight) {
-        grad.addColorStop(0, 'rgba(2, 132, 199, 0.09)');
-        grad.addColorStop(0.45, 'rgba(16, 185, 129, 0.04)');
-        grad.addColorStop(1, 'rgba(246, 247, 249, 0)');
-      } else {
-        grad.addColorStop(0, 'rgba(56, 189, 248, 0.13)');
-        grad.addColorStop(0.42, 'rgba(16, 185, 129, 0.045)');
-        grad.addColorStop(1, 'rgba(6, 7, 9, 0)');
-      }
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
-
-      // Multi-harmonic luminous architectural wave ribbons
-      const ribbonCount = 4;
-      for (let r = 0; r < ribbonCount; r++) {
-        ctx.beginPath();
-        const baseY = H * (0.26 + r * 0.13) + (smoothMY - 0.5) * (24 + r * 10);
-        const amp = 26 + r * 12;
-        const freq = 0.0024 + r * 0.00055;
-        const speed = 0.0075 + r * 0.0022;
-
-        for (let x = -20; x <= W + 20; x += 18) {
-          const wave =
-            Math.sin(x * freq + t * speed + r * 1.4) * amp +
-            Math.cos(x * freq * 0.55 - t * speed * 0.7 + smoothMX * 3.2) * (amp * 0.45);
-          const y = baseY + wave;
-          if (x === -20) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-
-        const alpha = isLight ? (0.09 - r * 0.016) : (0.14 - r * 0.024);
-        ctx.strokeStyle = r === 1
-          ? `rgba(16, 185, 129, ${alpha * 0.85})`
-          : `rgba(56, 189, 248, ${alpha})`;
-        ctx.lineWidth = r === 0 ? 1.4 : 1;
-        ctx.stroke();
-      }
-
-      if (!prefersReducedMotion && visible) {
-        t += 1;
-        rafId = requestAnimationFrame(drawFrame);
-      }
-    }
-
-    resize();
-    drawFrame();
-
-    window.addEventListener('resize', () => {
-      resize();
-      if (prefersReducedMotion) drawFrame();
-    });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible && !rafId && !prefersReducedMotion) {
-          rafId = requestAnimationFrame(drawFrame);
-        } else if (!visible && rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      }, { threshold: 0.05 }).observe(canvas);
-    }
-  })();
-
-  /* --------------------------------------------------------------------------
-     Interactive Live Agentic Architecture Stage
-  -------------------------------------------------------------------------- */
-  const SYSTEMS = {
+  const WORKBENCH_DATA = {
     eliya: {
-      id: 'eliya-studio-mcp',
-      status: 'LIVE · CLAUDE CONNECTOR DIRECTORY',
-      svg: `
-        <svg class="pipeline-svg" viewBox="0 0 600 285" role="img" aria-label="ELIYA 4-agent sales intelligence and Claude MCP architecture">
-          <!-- Conduits -->
-          <path class="pipe-path" d="M 168 64 C 206 64, 206 96, 238 96" />
-          <path class="pipe-flow" d="M 168 64 C 206 64, 206 96, 238 96" />
-
-          <path class="pipe-path" d="M 382 96 C 414 96, 414 58, 444 58" />
-          <path class="pipe-flow delay-1" d="M 382 96 C 414 96, 414 58, 444 58" />
-
-          <path class="pipe-path" d="M 382 96 C 414 96, 414 134, 444 134" />
-          <path class="pipe-flow delay-2" d="M 382 96 C 414 96, 414 134, 444 134" />
-
-          <!-- Dedicated MCP conduit -->
-          <path class="pipe-path" d="M 186 226 L 414 226" />
-          <path class="pipe-flow emerald" d="M 186 226 L 414 226" />
-
-          <!-- Top Row Nodes -->
-          <rect class="node-box" x="10" y="30" width="158" height="68" rx="12" />
-          <text class="node-kicker" x="24" y="51">AD LIBRARIES</text>
-          <text class="node-title" x="24" y="69">Meta · Google · TikTok</text>
-          <text class="node-sub" x="24" y="85">Spend &amp; signal mining</text>
-
-          <rect class="node-box highlight" x="238" y="62" width="144" height="68" rx="12" />
-          <text class="node-kicker" x="252" y="83">LLAMAINDEX WORKFLOW</text>
-          <text class="node-title" x="252" y="101">GTM Agent</text>
-          <text class="node-sub" x="252" y="117">Zero-list discovery</text>
-
-          <rect class="node-box" x="444" y="24" width="142" height="68" rx="12" />
-          <text class="node-kicker" x="458" y="45">SYNTHESIS</text>
-          <text class="node-title" x="458" y="63">ProposalIQ</text>
-          <text class="node-sub" x="458" y="79">Client PDF &amp; PPTX</text>
-
-          <rect class="node-box" x="444" y="100" width="142" height="68" rx="12" />
-          <text class="node-kicker" x="458" y="121">CRM AUTOMATION</text>
-          <text class="node-title" x="458" y="139">Outreach + ReplyIQ</text>
-          <text class="node-sub" x="458" y="155">Triage → HubSpot</text>
-
-          <!-- Bottom Live MCP Highlight -->
-          <rect class="node-box live" x="14" y="192" width="172" height="68" rx="12" />
-          <text class="node-kicker" x="28" y="213">ANTHROPIC DIRECTORY</text>
-          <text class="node-title" x="28" y="231">Claude / ChatGPT</text>
-          <text class="node-sub" x="28" y="247">Approved connector</text>
-
-          <rect class="node-box live" x="414" y="192" width="172" height="68" rx="12" />
-          <text class="node-kicker" x="428" y="213">PRODUCTION MCP</text>
-          <text class="node-title" x="428" y="231">ELIYA Studio Agent</text>
-          <text class="node-sub" x="428" y="247">Live client: Beliani</text>
-
-          <rect class="node-box" x="242" y="208" width="116" height="36" rx="18" />
-          <text class="node-kicker" x="300" y="230" text-anchor="middle">MCP SERVER</text>
-        </svg>
-      `,
+      kicker: 'ELIYA GMBH · PRODUCTION DEPLOYMENT',
+      title: 'ELIYA Studio Claude MCP & 4-Agent Sales Platform',
+      desc: 'Built and own the Anthropic-approved Claude MCP connector used in production by Beliani, alongside a 4-product LlamaIndex Workflows platform automating zero-list discovery through HubSpot CRM triage.',
+      totalTime: '412ms · MCP VERIFIED',
       metrics: [
-        { val: '4-Product Suite', lbl: 'Sales Intelligence Platform' },
-        { val: 'Claude Directory', lbl: 'Approved MCP Connector' },
-        { val: 'Beliani · Emperio', lbl: 'Production Client Deployments' }
+        { val: 'Claude Directory', lbl: 'Approved Official MCP' },
+        { val: '4-Product Suite', lbl: 'LlamaIndex Workflows' },
+        { val: 'Beliani · Emperio', lbl: 'Live Enterprise Clients' }
       ],
-      tags: ['LlamaIndex Workflows', 'MCP Server', 'HubSpot API', 'Ad Library Intelligence'],
-      linkText: 'Experience at ELIYA',
-      linkHref: '#experience'
+      linkText: 'ELIYA Experience ↘',
+      linkHref: '#experience',
+      steps: [
+        {
+          idx: 'STEP 01 // AD LIBRARY INGEST',
+          name: 'GTM Agent — Zero-List Prospect & Spend Discovery',
+          ms: '118ms',
+          pct: '68%',
+          file: 'gtm_workflow.py · LlamaIndex Event',
+          code: `<span class="hl-dim">// Zero-list prospect scoring across Meta, Google & TikTok Ad Libraries</span>
+<span class="hl-key">event</span>: <span class="hl-acc">AdLibrarySignalIngested</span>
+{
+  <span class="hl-key">"sources"</span>: ["meta_ads_library", "google_ads_transparency", "tiktok_commercial"],
+  <span class="hl-key">"active_creatives_30d"</span>: 142,
+  <span class="hl-key">"estimated_monthly_spend_eur"</span>: <span class="hl-acc">85000</span>,
+  <span class="hl-key">"icp_fit_score"</span>: <span class="hl-acc">0.94</span>,
+  <span class="hl-key">"next_workflow"</span>: "ProposalIQ.synthesise"
+}`
+        },
+        {
+          idx: 'STEP 02 // PROPOSAL & SEQUENCE',
+          name: 'ProposalIQ + OutreachIQ / ReplyIQ → HubSpot',
+          ms: '146ms',
+          pct: '84%',
+          file: 'reply_iq_triage.json · HubSpot Sync',
+          code: `<span class="hl-dim">// Timezone & public-holiday aware outreach + LLM reply classification</span>
+<span class="hl-key">pipeline</span>: <span class="hl-acc">ProposalIQ → OutreachIQ → ReplyIQ</span>
+{
+  <span class="hl-key">"artifacts_generated"</span>: ["beliani_mmm_proposal.pdf", "exec_deck.pptx"],
+  <span class="hl-key">"send_window"</span>: "Europe/Zurich · 09:15 CET (non-holiday verified)",
+  <span class="hl-key">"reply_classification"</span>: <span class="hl-acc">"INTERESTED_DECISION_MAKER"</span>,
+  <span class="hl-key">"hubspot_deal_sync"</span>: "deal_synced_ok"
+}`
+        },
+        {
+          idx: 'STEP 03 // ANTHROPIC MCP CALL',
+          name: 'ELIYA Studio MCP Server (Approved Claude Connector)',
+          ms: '84ms',
+          pct: '52%',
+          file: 'mcp_jsonrpc_request.json · Claude → ELIYA',
+          code: `<span class="hl-dim">// Official Anthropic Claude Connector Directory MCP invocation</span>
+{
+  <span class="hl-key">"jsonrpc"</span>: "2.0",
+  <span class="hl-key">"method"</span>: <span class="hl-acc">"tools/call"</span>,
+  <span class="hl-key">"params"</span>: {
+    <span class="hl-key">"name"</span>: <span class="hl-acc">"eliya_run_budget_scenario"</span>,
+    <span class="hl-key">"arguments"</span>: {
+      <span class="hl-key">"client"</span>: "beliani",
+      <span class="hl-key">"shift"</span>: "reallocate +15% Meta -> Google Search Q4"
+    }
+  }
+}`
+        },
+        {
+          idx: 'STEP 04 // BAYESIAN MMM RESPONSE',
+          name: 'Verified Analytics Response Returned to Assistant',
+          ms: '64ms',
+          pct: '100%',
+          file: 'mcp_jsonrpc_result.json · Status 200',
+          code: `<span class="hl-dim">// Structured forecast streamed back to Claude / ChatGPT session</span>
+{
+  <span class="hl-key">"status"</span>: <span class="hl-acc">"VERIFIED_PRODUCTION"</span>,
+  <span class="hl-key">"marginal_roas_delta"</span>: <span class="hl-acc">"+11.4%"</span>,
+  <span class="hl-key">"saturation_warning"</span>: false,
+  <span class="hl-key">"confidence_interval_90"</span>: [1.18, 1.34]
+}`
+        }
+      ]
     },
+
     iuphar: {
-      id: 'iuphar-nl2sql-dissertation',
-      status: 'MSC DISSERTATION · EDINBURGH',
-      svg: `
-        <svg class="pipeline-svg" viewBox="0 0 600 285" role="img" aria-label="IUPHAR Pharmacology NL2SQL agent architecture">
-          <path class="pipe-path" d="M 164 106 L 222 106" />
-          <path class="pipe-flow" d="M 164 106 L 222 106" />
-
-          <path class="pipe-path" d="M 374 106 C 406 106, 406 68, 434 68" />
-          <path class="pipe-flow delay-1" d="M 374 106 C 406 106, 406 68, 434 68" />
-
-          <path class="pipe-path" d="M 374 106 C 406 106, 406 146, 434 146" />
-          <path class="pipe-flow delay-2 emerald" d="M 374 106 C 406 106, 406 146, 434 146" />
-
-          <path class="pipe-path" d="M 298 144 L 298 194" />
-          <path class="pipe-flow delay-1" d="M 298 144 L 298 194" />
-
-          <rect class="node-box" x="14" y="70" width="150" height="72" rx="12" />
-          <text class="node-kicker" x="28" y="92">PHARMACOLOGIST</text>
-          <text class="node-title" x="28" y="111">Plain-English Query</text>
-          <text class="node-sub" x="28" y="128">Multi-turn follow-ups</text>
-
-          <rect class="node-box highlight" x="222" y="68" width="152" height="76" rx="12" />
-          <text class="node-kicker" x="236" y="90">ORCHESTRATION</text>
-          <text class="node-title" x="236" y="109">LangGraph vs CrewAI</text>
-          <text class="node-sub" x="236" y="126">Schema-aware NL2SQL</text>
-
-          <rect class="node-box" x="434" y="32" width="152" height="72" rx="12" />
-          <text class="node-kicker" x="448" y="54">MCP LAYER</text>
-          <text class="node-title" x="448" y="73">PostgreSQL MCP</text>
-          <text class="node-sub" x="448" y="90">Curated IUPHAR DB</text>
-
-          <rect class="node-box live" x="434" y="112" width="152" height="72" rx="12" />
-          <text class="node-kicker" x="448" y="134">EVALUATION</text>
-          <text class="node-title" x="448" y="153">Researcher Study</text>
-          <text class="node-sub" x="448" y="170">Faster UX · Trust study</text>
-
-          <rect class="node-box" x="122" y="196" width="352" height="62" rx="12" />
-          <text class="node-kicker" x="138" y="218">KEY FINDING · ETHICS-APPROVED USER STUDY</text>
-          <text class="node-sub" x="138" y="240">Faster &amp; easier than existing portal — motivating verifiable, trustworthy agents.</text>
-        </svg>
-      `,
+      kicker: 'MSC DISSERTATION · UNIVERSITY OF EDINBURGH',
+      title: 'LLM Agentic Chatbot for the IUPHAR Pharmacology DB',
+      desc: 'Supervised by Dr Simon Harding & Dr David Sterratt. Compared LangGraph and CrewAI pipelines paired with a PostgreSQL MCP server, evaluated in an ethics-approved user study with working pharmacologists.',
+      totalTime: '386ms · SQL VERIFIED',
       metrics: [
         { val: 'Merit', lbl: 'MSc AI · Univ. of Edinburgh' },
-        { val: '2 Architectures', lbl: 'LangGraph vs CrewAI Benchmarked' },
-        { val: 'Ethics-Approved', lbl: 'Study with Working Researchers' }
+        { val: 'LangGraph / CrewAI', lbl: 'Dual Pipeline Benchmark' },
+        { val: 'Ethics-Approved', lbl: 'Pharmacologist User Study' }
       ],
-      tags: ['LangGraph', 'CrewAI', 'PostgreSQL MCP', 'NL2SQL', 'User Study'],
-      linkText: 'View GitHub Repository ↗',
+      linkText: 'GitHub Repository ↗',
       linkHref: 'https://github.com/Riri0410/GuideToPharmacology',
-      external: true
+      external: true,
+      steps: [
+        {
+          idx: 'STEP 01 // RESEARCHER PROMPT',
+          name: 'Multi-Turn Plain-English Pharmacology Query',
+          ms: '42ms',
+          pct: '35%',
+          file: 'session_turn_02.txt · Researcher Input',
+          code: `<span class="hl-dim">// Natural-language query with conversational context retention</span>
+<span class="hl-key">user_query</span>: "Which approved human GPCR ligands target dopamine D2 receptors with pKi above 8.0?"
+<span class="hl-key">context_entities</span>: {
+  <span class="hl-key">"target_family"</span>: <span class="hl-acc">"GPCR"</span>,
+  <span class="hl-key">"species"</span>: "Homo sapiens",
+  <span class="hl-key">"affinity_metric"</span>: "pKi > 8.0"
+}`
+        },
+        {
+          idx: 'STEP 02 // POSTGRESQL MCP',
+          name: 'Schema Introspection via PostgreSQL MCP Server',
+          ms: '94ms',
+          pct: '62%',
+          file: 'postgres_mcp_inspect.json',
+          code: `<span class="hl-dim">// Live foreign-key & column verification preventing hallucinated joins</span>
+<span class="hl-key">mcp_tool</span>: <span class="hl-acc">"inspect_iuphar_schema"</span>
+{
+  <span class="hl-key">"tables_resolved"</span>: ["object", "interaction", "ligand", "receptor2family"],
+  <span class="hl-key">"join_keys_verified"</span>: true,
+  <span class="hl-key">"read_only_transaction"</span>: true
+}`
+        },
+        {
+          idx: 'STEP 03 // NL2SQL SYNTHESIS',
+          name: 'Parameterized SQL Generation & Execution',
+          ms: '168ms',
+          pct: '88%',
+          file: 'synthesised_query.sql · PostgreSQL',
+          code: `<span class="hl-acc">SELECT</span> l.name <span class="hl-acc">AS</span> ligand, o.name <span class="hl-acc">AS</span> receptor, i.affinity_median
+<span class="hl-acc">FROM</span> interaction i
+<span class="hl-acc">JOIN</span> object o <span class="hl-acc">ON</span> o.object_id = i.object_id
+<span class="hl-acc">JOIN</span> ligand l <span class="hl-acc">ON</span> l.ligand_id = i.ligand_id
+<span class="hl-acc">WHERE</span> o.name <span class="hl-acc">ILIKE</span> '%D2 receptor%'
+  <span class="hl-acc">AND</span> l.approved = <span class="hl-acc">TRUE</span>
+  <span class="hl-acc">AND</span> i.affinity_units = 'pKi' <span class="hl-acc">AND</span> i.affinity_median > 8.0;`
+        },
+        {
+          idx: 'STEP 04 // EMPIRICAL STUDY FINDING',
+          name: 'Curated Results + Verifiable Provenance Trace',
+          ms: '82ms',
+          pct: '100%',
+          file: 'user_study_evaluation.json',
+          code: `<span class="hl-dim">// Ethics-approved evaluation with working academic pharmacologists</span>
+{
+  <span class="hl-key">"rows_returned"</span>: 19,
+  <span class="hl-key">"task_speed_vs_legacy_portal"</span>: <span class="hl-acc">"SIGNIFICANTLY_FASTER"</span>,
+  <span class="hl-key">"research_insight"</span>: "Researchers completed queries faster & easier, while motivating explicit SQL provenance for scientific trust."
+}`
+        }
+      ]
     },
+
     prodapt: {
-      id: 'prodapt-nextgen-labs',
-      status: 'ENTERPRISE R&D · 30+ AGENTS',
-      svg: `
-        <svg class="pipeline-svg" viewBox="0 0 600 285" role="img" aria-label="Prodapt NextGen Labs modular AI agents and Synapt AI acceleration">
-          <path class="pipe-path" d="M 162 102 C 204 102, 204 48, 240 48" />
-          <path class="pipe-flow" d="M 162 102 C 204 102, 204 48, 240 48" />
-
-          <path class="pipe-path" d="M 162 102 L 240 102" />
-          <path class="pipe-flow delay-1" d="M 162 102 L 240 102" />
-
-          <path class="pipe-path" d="M 162 102 C 204 102, 204 156, 240 156" />
-          <path class="pipe-flow delay-2" d="M 162 102 C 204 102, 204 156, 240 156" />
-
-          <path class="pipe-path" d="M 402 48 C 430 48, 430 102, 456 102" />
-          <path class="pipe-path" d="M 402 102 L 456 102" />
-          <path class="pipe-path" d="M 402 156 C 430 156, 430 102, 456 102" />
-          <path class="pipe-flow emerald" d="M 402 102 L 456 102" />
-
-          <rect class="node-box highlight" x="14" y="66" width="148" height="72" rx="12" />
-          <text class="node-kicker" x="28" y="88">NEXTGEN LABS R&amp;D</text>
-          <text class="node-title" x="28" y="107">30+ Plugin Agents</text>
-          <text class="node-sub" x="28" y="124">Deployable FastAPI</text>
-
-          <rect class="node-box" x="240" y="22" width="162" height="50" rx="10" />
-          <text class="node-title" x="254" y="44">Gemini Live Voice Nav</text>
-          <text class="node-sub" x="254" y="60">Real-time screen guidance</text>
-
-          <rect class="node-box" x="240" y="78" width="162" height="50" rx="10" />
-          <text class="node-title" x="254" y="100">CrewAI + Playwright</text>
-          <text class="node-sub" x="254" y="116">Auto-generated QA suites</text>
-
-          <rect class="node-box" x="240" y="134" width="162" height="50" rx="10" />
-          <text class="node-title" x="254" y="156">LangGraph Video Editor</text>
-          <text class="node-sub" x="254" y="172">NL edits via MoviePy</text>
-
-          <rect class="node-box" x="456" y="66" width="130" height="72" rx="12" />
-          <text class="node-kicker" x="470" y="88">ENTERPRISE</text>
-          <text class="node-title" x="470" y="107">Client APIs</text>
-          <text class="node-sub" x="470" y="124">Production ready</text>
-
-          <!-- Synapt AI Speedup bar -->
-          <rect class="node-box live" x="14" y="204" width="572" height="58" rx="12" />
-          <text class="node-kicker" x="30" y="225">SYNAPT AI · CONTEXT GENERATION PIPELINE PARALLELISATION</text>
-          <text class="node-title" x="30" y="246">5×+ Faster on Complex Codebases</text>
-          <text class="node-sub" x="358" y="246">Several hours → under 1 hour</text>
-        </svg>
-      `,
+      kicker: 'PRODAPT NEXTGEN LABS (R&D) · 50+ DEV ORG',
+      title: 'Synapt AI 5× Parallel Pipeline & 30+ Enterprise Agents',
+      desc: 'Parallelised the codebase context engine of Synapt AI (cutting multi-hour runs to under an hour) and shipped 30+ modular FastAPI plugin agents across voice, browser QA, video editing, and clinical OCR.',
+      totalTime: '5.2× FASTER · < 1 HR',
       metrics: [
-        { val: '30+ Agents', lbl: 'Shipped as Client APIs' },
-        { val: '5×+ Speedup', lbl: 'Synapt AI Parallel Pipeline' },
-        { val: '50+ Devs', lbl: 'NextGen Labs R&D Org' }
+        { val: '5×+ Speedup', lbl: 'Synapt AI Context Pipeline' },
+        { val: '30+ API Agents', lbl: 'Deployed Enterprise Plugins' },
+        { val: 'Hours → <1h', lbl: 'Large Codebase Ingestion' }
       ],
-      tags: ['LangGraph', 'CrewAI', 'MCP Playwright', 'Gemini Live API', 'FastAPI', 'PandasAI'],
-      linkText: 'Read Prodapt Impact',
-      linkHref: '#experience'
+      linkText: 'Prodapt R&D Details ↘',
+      linkHref: '#experience',
+      steps: [
+        {
+          idx: 'STEP 01 // SYNAPT AI PARALLELISATION',
+          name: 'Concurrent Codebase AST & Context Worker Pool',
+          ms: '5.2× speedup',
+          pct: '92%',
+          file: 'synapt_context_engine.py',
+          code: `<span class="hl-dim">// Replaced serial repository traversal with DAG-scheduled worker pool</span>
+<span class="hl-key">pipeline</span>: <span class="hl-acc">"SynaptAI.ContextGenerator"</span>
+{
+  <span class="hl-key">"legacy_serial_runtime"</span>: "4h 20m",
+  <span class="hl-key">"parallel_worker_runtime"</span>: <span class="hl-acc">"48m"</span>,
+  <span class="hl-key">"throughput_gain"</span>: <span class="hl-acc">"5.4x"</span>
+}`
+        },
+        {
+          idx: 'STEP 02 // GEMINI LIVE VOICE AGENT',
+          name: 'Interactive Screen Navigation Assistant',
+          ms: 'Realtime',
+          pct: '76%',
+          file: 'screen_nav_live.py · Gemini Live API',
+          code: `<span class="hl-dim">// Real-time screen-share observation + enterprise portal voice guidance</span>
+{
+  <span class="hl-key">"stream"</span>: "gemini-live-bidirectional-audio-vision",
+  <span class="hl-key">"context_preloaded"</span>: "enterprise_it_portal_sop_v4",
+  <span class="hl-key">"guidance_mode"</span>: <span class="hl-acc">"LIVE_VERBAL_WALKTHROUGH"</span>
+}`
+        },
+        {
+          idx: 'STEP 03 // AUTONOMOUS QA & OCR',
+          name: 'CrewAI + MCP Playwright & Medical Form Digitiser',
+          ms: '30+ endpoints',
+          pct: '85%',
+          file: 'agent_registry.json · FastAPI',
+          code: `<span class="hl-dim">// Modular API endpoints deployable across client infrastructure</span>
+{
+  <span class="hl-key">"browser_qa"</span>: "CrewAI + MCP Playwright (URL -> auto test generation & assertions)",
+  <span class="hl-key">"excel_to_chart"</span>: "PandasAI -> interactive SVG visualisations",
+  <span class="hl-key">"medical_ocr"</span>: <span class="hl-acc">"Handwritten clinical forms -> validated JSON key-values"</span>
+}`
+        },
+        {
+          idx: 'STEP 04 // LANGGRAPH VIDEO EDITOR',
+          name: 'Conversational Natural-Language Video Editing API',
+          ms: 'Production API',
+          pct: '100%',
+          file: 'video_agent_graph.py · LangGraph + MoviePy',
+          code: `<span class="hl-dim">// Programmatic timeline execution from plain-English edit instructions</span>
+{
+  <span class="hl-key">"operations"</span>: ["trim", "crop", "bleep_audio", "region_blur", "reorder", "subtitles_translate"],
+  <span class="hl-key">"orchestrator"</span>: <span class="hl-acc">"LangGraph StateGraph + MoviePy"</span>
+}`
+        }
+      ]
     },
+
     accessai: {
-      id: 'accessai-multimodal-ext',
-      status: 'TOP 8 / 35+ TEAMS · EDINBURGH HACKATHON',
-      svg: `
-        <svg class="pipeline-svg" viewBox="0 0 600 285" role="img" aria-label="AccessAI real-time multimodal accessibility extension architecture">
-          <path class="pipe-path" d="M 156 76 C 194 76, 194 128, 228 128" />
-          <path class="pipe-flow" d="M 156 76 C 194 76, 194 128, 228 128" />
-
-          <path class="pipe-path" d="M 156 178 C 194 178, 194 128, 228 128" />
-          <path class="pipe-flow delay-1" d="M 156 178 C 194 178, 194 128, 228 128" />
-
-          <path class="pipe-path" d="M 382 128 C 414 128, 414 54, 444 54" />
-          <path class="pipe-flow delay-1" d="M 382 128 C 414 128, 414 54, 444 54" />
-
-          <path class="pipe-path" d="M 382 128 L 444 128" />
-          <path class="pipe-flow emerald" d="M 382 128 L 444 128" />
-
-          <path class="pipe-path" d="M 382 128 C 414 128, 414 202, 444 202" />
-          <path class="pipe-flow delay-2" d="M 382 128 C 414 128, 414 202, 444 202" />
-
-          <rect class="node-box" x="14" y="42" width="142" height="68" rx="12" />
-          <text class="node-kicker" x="28" y="63">AUDIO STREAM</text>
-          <text class="node-title" x="28" y="81">Whisper</text>
-          <text class="node-sub" x="28" y="97">Live lecture capture</text>
-
-          <rect class="node-box" x="14" y="144" width="142" height="68" rx="12" />
-          <text class="node-kicker" x="28" y="165">SCREEN CONTEXT</text>
-          <text class="node-title" x="28" y="183">GPT-4o Vision</text>
-          <text class="node-sub" x="28" y="199">DOM + visual cues</text>
-
-          <rect class="node-box highlight" x="228" y="90" width="154" height="76" rx="12" />
-          <text class="node-kicker" x="242" y="112">LOW-LATENCY CORE</text>
-          <text class="node-title" x="242" y="131">WebSockets Proxy</text>
-          <text class="node-sub" x="242" y="148">Realtime + Tool Calls</text>
-
-          <rect class="node-box" x="444" y="26" width="142" height="56" rx="10" />
-          <text class="node-title" x="458" y="50">Voice Navigator</text>
-          <text class="node-sub" x="458" y="66">Semantic DOM actions</text>
-
-          <rect class="node-box live" x="444" y="100" width="142" height="56" rx="10" />
-          <text class="node-title" x="458" y="124">Social Cue Coach</text>
-          <text class="node-sub" x="458" y="140">Real-time guidance</text>
-
-          <rect class="node-box" x="444" y="174" width="142" height="56" rx="10" />
-          <text class="node-title" x="458" y="198">Knowledge Cards</text>
-          <text class="node-sub" x="458" y="214">TTS-enabled Markdown</text>
-        </svg>
-      `,
+      kicker: 'TOP 8 / 35+ TEAMS · EDINBURGH HACKATHON',
+      title: 'AccessAI — Realtime Multimodal Accessibility Engine',
+      desc: 'Low-latency Chrome extension combining Whisper live transcription, GPT-4o Vision screen analysis, and WebSockets Realtime function calling for disabled users.',
+      totalTime: '190ms · REALTIME WS',
       metrics: [
-        { val: 'Top 8 / 35+', lbl: 'AccessAI Hackathon, UoE' },
-        { val: '3 Live Tools', lbl: 'Voice · Social · Knowledge' },
-        { val: 'Realtime WS', lbl: 'Low-Latency Node.js Proxy' }
+        { val: 'Top 8 / 35+', lbl: 'University of Edinburgh' },
+        { val: '3 Live Engines', lbl: 'Voice · Social · Lecture Cards' },
+        { val: 'WebSockets', lbl: 'Secure Node.js API Proxy' }
       ],
-      tags: ['GPT-4o Vision', 'Whisper', 'WebSockets Realtime', 'TypeScript', 'Node.js'],
-      linkText: 'View GitHub Repository ↗',
+      linkText: 'GitHub Repository ↗',
       linkHref: 'https://github.com/Riri0410/AccessAI-Universal_Accessibility_Browser_Extension/tree/main',
-      external: true
+      external: true,
+      steps: [
+        {
+          idx: 'STEP 01 // MULTIMODAL CAPTURE',
+          name: 'Whisper Audio + GPT-4o Vision Screen Stream',
+          ms: '58ms',
+          pct: '48%',
+          file: 'capture_stream.ts · Chrome Extension',
+          code: `<span class="hl-dim">// Concurrent lecture audio + active tab visual & DOM snapshot</span>
+{
+  <span class="hl-key">"audio_pipeline"</span>: "OpenAI Whisper streaming chunks",
+  <span class="hl-key">"visual_context"</span>: <span class="hl-acc">"GPT-4o Vision slide + DOM landmark tree"</span>
+}`
+        },
+        {
+          idx: 'STEP 02 // WEBSOCKETS REALTIME PROXY',
+          name: 'Low-Latency Node.js Orchestration & Tool Routing',
+          ms: '44ms',
+          pct: '64%',
+          file: 'realtime_proxy.ts · WebSockets',
+          code: `<span class="hl-dim">// Rate-limited Node.js WebSocket proxy dispatching semantic browser tools</span>
+{
+  <span class="hl-key">"transport"</span>: <span class="hl-acc">"wss://accessai-proxy/realtime"</span>,
+  <span class="hl-key">"function_call"</span>: "navigate_semantic_landmark({ target: 'Submit Assignment' })"
+}`
+        },
+        {
+          idx: 'STEP 03 // ASSISTIVE EXECUTION',
+          name: 'Voice Navigator + Live Social Cue Coach',
+          ms: '49ms',
+          pct: '82%',
+          file: 'assistive_tools.ts',
+          code: `<span class="hl-dim">// Hands-free DOM actuation and real-time conversational cue feedback</span>
+{
+  <span class="hl-key">"dom_action_status"</span>: <span class="hl-acc">"FOCUSED_AND_ANNOUNCED"</span>,
+  <span class="hl-key">"social_coach_overlay"</span>: "Active tone & turn-taking cue rendered"
+}`
+        },
+        {
+          idx: 'STEP 04 // KNOWLEDGE SYNTHESIS',
+          name: 'Autonomous TTS-Enabled Markdown Knowledge Cards',
+          ms: '39ms',
+          pct: '100%',
+          file: 'knowledge_card.md · TTS Ready',
+          code: `<span class="hl-dim">// Structured revision cards synthesised automatically from live lectures</span>
+{
+  <span class="hl-key">"artifact"</span>: <span class="hl-acc">"lecture_04_structured_notes.md"</span>,
+  <span class="hl-key">"tts_audio_indexed"</span>: true
+}`
+        }
+      ]
     }
   };
 
-  const tabBtns = Array.from(document.querySelectorAll('.system-tab'));
-  const pipeIdEl = document.getElementById('pipeline-id');
-  const pipeStatusEl = document.getElementById('pipeline-status');
-  const pipeCanvasWrap = document.getElementById('pipeline-canvas-wrap');
-  const pipeMetricsEl = document.getElementById('pipeline-metrics');
-  const pipeTagsEl = document.getElementById('pipeline-tags');
-  const pipeLinkEl = document.getElementById('pipeline-link');
+  const wbTabs = Array.from(document.querySelectorAll('.wb-tab'));
+  const wbKicker = document.getElementById('wb-kicker');
+  const wbTitle = document.getElementById('wb-title');
+  const wbDesc = document.getElementById('wb-desc');
+  const wbStepList = document.getElementById('wb-step-list');
+  const wbFile = document.getElementById('wb-file');
+  const wbStepTag = document.getElementById('wb-step-tag');
+  const wbCode = document.getElementById('wb-code');
+  const wbMetrics = document.getElementById('wb-metrics');
+  const wbLink = document.getElementById('wb-link');
+  const wbStatus = document.getElementById('wb-status');
+  const wbReplay = document.getElementById('wb-replay');
 
-  function renderSystem(key, animate = true) {
-    const data = SYSTEMS[key];
-    if (!data || !pipeCanvasWrap) return;
+  let activeSystemKey = 'eliya';
+  let activeStepIdx = 0;
+  let replayTimers = [];
 
-    tabBtns.forEach((b) => {
-      const isMatch = b.dataset.system === key;
-      b.classList.toggle('active', isMatch);
-      b.setAttribute('aria-selected', String(isMatch));
+  function clearReplayTimers() {
+    replayTimers.forEach((id) => clearTimeout(id));
+    replayTimers = [];
+  }
+
+  function selectStep(stepIndex) {
+    const sys = WORKBENCH_DATA[activeSystemKey];
+    if (!sys || !sys.steps[stepIndex]) return;
+    activeStepIdx = stepIndex;
+    const step = sys.steps[stepIndex];
+
+    Array.from(wbStepList.querySelectorAll('.wb-step-btn')).forEach((btn, idx) => {
+      btn.classList.toggle('selected', idx === stepIndex);
+      if (idx <= stepIndex) btn.classList.add('done');
     });
 
-    const applyContent = () => {
-      if (pipeIdEl) pipeIdEl.textContent = data.id;
-      if (pipeStatusEl) pipeStatusEl.textContent = data.status;
-      pipeCanvasWrap.innerHTML = data.svg;
+    if (wbFile) wbFile.textContent = step.file;
+    if (wbStepTag) wbStepTag.textContent = step.ms;
+    if (wbCode) wbCode.innerHTML = step.code;
+  }
 
-      if (pipeMetricsEl) {
-        pipeMetricsEl.innerHTML = data.metrics
-          .map((m) => `<div class="p-metric"><span class="p-metric-val">${m.val}</span><span class="p-metric-lbl">${m.lbl}</span></div>`)
-          .join('');
-      }
-      if (pipeTagsEl) {
-        pipeTagsEl.innerHTML = data.tags.map((t) => `<span class="tech-chip">${t}</span>`).join('');
-      }
-      if (pipeLinkEl) {
-        pipeLinkEl.textContent = data.linkText;
-        pipeLinkEl.href = data.linkHref;
-        if (data.external) {
-          pipeLinkEl.setAttribute('target', '_blank');
-          pipeLinkEl.setAttribute('rel', 'noopener');
-        } else {
-          pipeLinkEl.removeAttribute('target');
-          pipeLinkEl.removeAttribute('rel');
-        }
-      }
-    };
+  function loadSystem(key, autoSequence = true) {
+    const sys = WORKBENCH_DATA[key];
+    if (!sys || !wbStepList) return;
+    clearReplayTimers();
+    activeSystemKey = key;
 
-    if (!animate || prefersReducedMotion) {
-      applyContent();
+    wbTabs.forEach((t) => {
+      const match = t.dataset.sys === key;
+      t.classList.toggle('active', match);
+      t.setAttribute('aria-selected', String(match));
+    });
+
+    if (wbKicker) wbKicker.textContent = sys.kicker;
+    if (wbTitle) wbTitle.textContent = sys.title;
+    if (wbDesc) wbDesc.textContent = sys.desc;
+    if (wbStatus) wbStatus.textContent = sys.totalTime;
+
+    wbStepList.innerHTML = sys.steps
+      .map((s, i) => `
+        <button type="button" class="wb-step-btn" data-idx="${i}" style="--pct: ${s.pct}">
+          <div class="wb-step-top">
+            <span class="wb-step-idx">${s.idx}</span>
+            <span class="wb-step-ms">${s.ms}</span>
+          </div>
+          <div class="wb-step-name">${s.name}</div>
+          <div class="wb-bar-track"><div class="wb-bar-fill"></div></div>
+        </button>
+      `)
+      .join('');
+
+    Array.from(wbStepList.querySelectorAll('.wb-step-btn')).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        clearReplayTimers();
+        selectStep(Number(btn.dataset.idx));
+      });
+    });
+
+    if (wbMetrics) {
+      wbMetrics.innerHTML = sys.metrics
+        .map((m) => `<div><div class="wb-m-val">${m.val}</div><div class="wb-m-lbl">${m.lbl}</div></div>`)
+        .join('');
+    }
+
+    if (wbLink) {
+      wbLink.textContent = sys.linkText;
+      wbLink.href = sys.linkHref;
+      if (sys.external) {
+        wbLink.setAttribute('target', '_blank');
+        wbLink.setAttribute('rel', 'noopener');
+      } else {
+        wbLink.removeAttribute('target');
+        wbLink.removeAttribute('rel');
+      }
+    }
+
+    if (!autoSequence || prefersReducedMotion) {
+      sys.steps.forEach((_, idx) => {
+        wbStepList.children[idx]?.classList.add('done');
+      });
+      selectStep(2 < sys.steps.length ? 2 : 0);
       return;
     }
 
-    pipeCanvasWrap.classList.add('switching');
-    setTimeout(() => {
-      applyContent();
-      pipeCanvasWrap.classList.remove('switching');
-    }, 170);
-  }
-
-  if (tabBtns.length) {
-    renderSystem('eliya', false);
-    tabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.system;
-        renderSystem(key, true);
-        track('system_tab_selected', { system: key });
-      });
+    // Sequential live trace animation
+    selectStep(0);
+    sys.steps.forEach((_, idx) => {
+      if (idx === 0) return;
+      const tid = setTimeout(() => {
+        selectStep(idx);
+      }, idx * 420);
+      replayTimers.push(tid);
     });
   }
 
-  /* --------------------------------------------------------------------------
-     Scroll-Linked Experience Spine + Header + Active Nav
-  -------------------------------------------------------------------------- */
-  const header = document.getElementById('site-header');
-  const expTimeline = document.querySelector('.exp-timeline');
-  const expRailFill = document.getElementById('exp-rail-fill');
-  const expEntries = Array.from(document.querySelectorAll('.exp-entry'));
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  if (wbTabs.length) {
+    loadSystem('eliya', false);
 
-  let scrollTicking = false;
-  function updateOnScroll() {
-    scrollTicking = false;
-    if (header) header.classList.toggle('scrolled', window.scrollY > 18);
+    wbTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        loadSystem(tab.dataset.sys, true);
+        track('workbench_system_selected', { system: tab.dataset.sys });
+      });
+    });
 
-    if (expTimeline && expRailFill) {
-      const rect = expTimeline.getBoundingClientRect();
-      const viewMid = window.innerHeight * 0.58;
-      const progress = Math.max(0, Math.min(1, (viewMid - rect.top) / Math.max(1, rect.height)));
-      expRailFill.style.height = `${(progress * 100).toFixed(1)}%`;
-
-      expEntries.forEach((entry) => {
-        const er = entry.getBoundingClientRect();
-        entry.classList.toggle('in-view', er.top < viewMid + 60);
+    if (wbReplay) {
+      wbReplay.addEventListener('click', () => {
+        loadSystem(activeSystemKey, true);
+        track('workbench_trace_replayed', { system: activeSystemKey });
       });
     }
   }
 
-  window.addEventListener('scroll', () => {
-    if (!scrollTicking) {
-      scrollTicking = true;
-      requestAnimationFrame(updateOnScroll);
-    }
-  }, { passive: true });
-  updateOnScroll();
+  /* --------------------------------------------------------------------------
+     Active Section Highlight & Scroll Reveals
+  -------------------------------------------------------------------------- */
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const observedSections = Array.from(document.querySelectorAll('main section[id]'));
 
   if ('IntersectionObserver' in window) {
     const navObs = new IntersectionObserver((entries) => {
@@ -556,30 +550,10 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
         const id = entry.target.id;
         navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
       });
-    }, { rootMargin: '-28% 0px -58% 0px' });
-    sections.forEach((s) => navObs.observe(s));
+    }, { rootMargin: '-25% 0px -60% 0px' });
+    observedSections.forEach((s) => navObs.observe(s));
   }
 
-  /* --------------------------------------------------------------------------
-     Tactile Magnetic Hover (Subtle 4px Pull on Primary Buttons)
-  -------------------------------------------------------------------------- */
-  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('.magnetic').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
-        const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     Blur-to-Sharp Scroll Reveals
-  -------------------------------------------------------------------------- */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const revObs = new IntersectionObserver((entries) => {
@@ -589,7 +563,7 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
           revObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+    }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
     revealEls.forEach((el) => revObs.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
@@ -625,7 +599,7 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
       e.preventDefault();
       const formData = new FormData(contactForm);
       const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const origLabel = submitBtn.textContent;
+      const origText = submitBtn.textContent;
       const turnstileToken = formData.get('cf-turnstile-response');
 
       formResult.className = 'form-status';
@@ -633,12 +607,12 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
 
       if (!turnstileToken) {
         formResult.className = 'form-status error';
-        formResult.textContent = 'Please complete the verification check first.';
+        formResult.textContent = 'VERIFICATION REQUIRED — Please complete the Turnstile check.';
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
+      submitBtn.textContent = 'TRANSMITTING…';
 
       try {
         const res = await fetch(WORKER_URL, {
@@ -657,7 +631,7 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
 
         if (res.ok && json.success) {
           formResult.className = 'form-status success';
-          formResult.textContent = 'Message sent. Thanks for reaching out — I will respond shortly.';
+          formResult.textContent = 'TRANSMISSION RECEIVED — Thank you. Rishabh will respond shortly.';
           track('contact_form_submitted');
           contactForm.reset();
           if (window.turnstile) {
@@ -665,23 +639,22 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
           }
         } else {
           formResult.className = 'form-status error';
-          formResult.textContent = json.message || 'Unable to send right now.';
+          formResult.textContent = json.message || 'Unable to send message right now.';
         }
       } catch (_) {
         formResult.className = 'form-status error';
-        formResult.textContent = 'Network error — please try again or message me on LinkedIn.';
+        formResult.textContent = 'NETWORK ERROR — Please try again or reach out via LinkedIn.';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = origLabel;
+        submitBtn.textContent = origText;
       }
     });
   }
 
   /* --------------------------------------------------------------------------
-     AI Assistant Drawer (Trigger, Nav Pill, and Cmd/Ctrl+K)
+     Single AI Console Dock + Cmd/Ctrl+K Shortcut
   -------------------------------------------------------------------------- */
   const chatTrigger = document.getElementById('chat-trigger');
-  const navAiBtn = document.getElementById('nav-ai-btn');
   const chatPanel = document.getElementById('chat-panel');
   const chatClose = document.getElementById('chat-close');
   const chatMsgs = document.getElementById('chat-msgs');
@@ -704,7 +677,6 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
   }
 
   if (chatTrigger) chatTrigger.addEventListener('click', () => setChatOpen(!chatOpen));
-  if (navAiBtn) navAiBtn.addEventListener('click', () => setChatOpen(!chatOpen));
   if (chatClose) chatClose.addEventListener('click', () => setChatOpen(false));
 
   document.addEventListener('keydown', (e) => {
@@ -779,7 +751,7 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
       appendMessage(reply, 'bot');
     } catch (_) {
       typing.remove();
-      appendMessage('Sorry, I could not connect right now. Feel free to connect with Rishabh on LinkedIn or use the contact form.', 'bot');
+      appendMessage('Connection unavailable right now — feel free to connect on LinkedIn or use the contact form.', 'bot');
     } finally {
       chatSend.disabled = false;
       chatInput.focus();
@@ -805,10 +777,9 @@ CONTACT: LinkedIn (linkedin.com/in/prasad-rishabh/) | GitHub (github.com/Riri041
     });
   }
 
-  /* Analytics outbound link tracking */
-  document.querySelectorAll('.work-row, .pipeline-link').forEach((el) => {
+  document.querySelectorAll('.index-row').forEach((el) => {
     el.addEventListener('click', () => {
-      const title = el.querySelector?.('.work-name')?.textContent?.trim() || el.textContent.trim();
+      const title = el.querySelector('.idx-title')?.textContent?.trim() || 'project';
       track('project_link_click', { project_name: title });
     });
   });

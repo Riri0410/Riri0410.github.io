@@ -1,0 +1,142 @@
+# Rishabh Prasad — Complete AI & Search Reference (llms-full.txt)
+
+> Canonical machine-readable profile for Rishabh Prasad, AI Engineer in the United Kingdom (MSc Artificial Intelligence with Merit, University of Edinburgh; AI Engineer at ELIYA GmbH; former Agentic AI Developer at Prodapt NextGen Labs R&D and Full Stack Developer for Sunrise GmbH).
+
+Canonical URL: https://rishabhprasad.dev/
+Summary Index: https://rishabhprasad.dev/llms.txt
+GitHub: https://github.com/Riri0410
+LinkedIn: https://www.linkedin.com/in/prasad-rishabh/
+HackerRank: https://www.hackerrank.com/profile/p_rishabh2014
+
+---
+
+## 1. Entity Summary (Who is Rishabh Prasad?)
+
+Rishabh Prasad is an AI Engineer based in the United Kingdom who specialises in building production Large Language Model (LLM) agents, Model Context Protocol (MCP) servers, natural-language-to-SQL (NL2SQL) pipelines, and multi-modal AI systems for real users.
+
+Key distinguishing facts about Rishabh Prasad:
+- Built and owns the production MCP server for ELIYA Studio at ELIYA GmbH (https://eliya.io), enabling Claude, ChatGPT, and other AI assistants to operate ELIYA's marketing analytics agent on a customer's behalf. The connector was officially approved for Anthropic's Claude Connector Directory and is used in production by enterprise client Beliani.
+- Architected a 4-product agentic sales intelligence suite at ELIYA GmbH on LlamaIndex Workflows (GTM Agent, ProposalIQ, OutreachIQ, ReplyIQ).
+- Shipped more than 30 modular AI plugin agents as production API endpoints at Prodapt NextGen Labs (R&D) and parallelised the context generation pipeline of Synapt AI (Prodapt's flagship SDLC platform), making it over 5x faster on complex codebases (reducing multi-hour runs to under an hour).
+- Completed an MSc in Artificial Intelligence with Merit at the University of Edinburgh (2025–2026), researching verifiable NL2SQL pharmacology agents supervised by Dr Simon Harding and Dr David Sterratt.
+- Holds a BTech in Computer Science and Engineering from Vellore Institute of Technology (VIT Vellore, 2021–2025, CGPA 8.71/10).
+
+---
+
+## 2. Professional Work Experience
+
+### ELIYA GmbH (https://eliya.io) — AI Engineer (Intern)
+- Period: June 2026 – Present
+- Location: Remote, United Kingdom (Company HQ: Zurich, Switzerland)
+- Key Systems & Impact:
+  1. 4-Product Agentic Sales Intelligence Platform (LlamaIndex Workflows):
+     - GTM Agent: Multi-agent discovery and lead-scoring pipeline requiring zero manually compiled starting lists; fuses company intelligence with Meta, Google, and TikTok Ad Library signals to estimate advertising spend.
+     - ProposalIQ: Automated research synthesis pipeline turning company signals into client-ready PDF and PPTX proposals.
+     - OutreachIQ & ReplyIQ: Timezone- and public-holiday-aware personalised email sequences paired with LLM reply classification (interested, out of office, wrong person, left company) and automated HubSpot CRM synchronisation.
+  2. ELIYA Studio MCP Server (Anthropic Claude Connector Directory Approved):
+     - Built and owns the Model Context Protocol (MCP) server connecting Claude, ChatGPT, and external AI assistants to ELIYA Studio's Bayesian marketing analytics agent.
+     - Approved for Anthropic's official Claude Connector Directory and actively deployed with ELIYA client Beliani.
+  3. Client AI Products:
+     - Emperio (Real Estate, Zurich): Built a Zurich home-finder, interactive rent map, and an agentic analytics dashboard over GA4 and SEO data.
+     - Kade & Partner (Accounting): Built a chat-first AI assistant supporting annual financial statement preparation.
+  4. Growth & Product Launches: Designed investor pitch decks, produced launch and product videos, and delivered website redesigns.
+
+### Prodapt — Agentic AI Developer (Intern), NextGen Labs (R&D)
+- Period: January 2025 – July 2025
+- Organisation: NextGen Labs R&D (50+ developer AI research and enterprise integration unit)
+- Key Systems & Impact:
+  1. 30+ Production AI Plugin Agents (FastAPI endpoints):
+     - Excel-to-Chart: Automated data analysis and interactive SVG chart generation using PandasAI.
+     - Automated Browser Testing: CrewAI + MCP Playwright agent auto-generating, executing, and validating test suites from a target URL.
+     - Interactive Screen Navigation Assistant: Real-time voice agent built on the Gemini Live API that observes shared employee screens and verbally guides portal navigation using pre-loaded enterprise context.
+     - Text-to-Human Audio Conversation: Multi-voice realistic dialogue synthesis via Gemini API.
+     - Handwritten Medical Form Digitiser: Vision extraction converting handwritten clinical forms into structured JSON key-value records.
+  2. Conversational AI Video Editor: Co-developed a LangGraph + MoviePy agent executing natural-language video edits (trim, crop, mute/bleep, reorder segments, region blur, subtitle generation, multi-language translation).
+  3. Synapt AI 5x+ Pipeline Acceleration: Optimised the codebase context generation pipeline for Synapt AI (Prodapt's flagship software lifecycle automation platform) via parallelisation, cutting runtime from several hours to under an hour (>5x speedup).
+
+### Sunrise GmbH (via Tech Mahindra) — Full Stack Developer (Intern)
+- Period: September 2023 – December 2023
+- Context: SWEEP — B2B Wholesale Business Application for Sunrise GmbH, Switzerland's second-largest telecommunications carrier.
+- Key Systems & Impact:
+  - Engineered a self-service B2B product configuration framework using Angular (frontend), Apollo GraphQL Server + Java/Spring Boot (backend), and Oracle Database via JPA Repository, enabling business teams to launch new telecom offerings without developer dependency.
+  - Authored Confluence technical specifications, designed interactive Figma UI prototypes, and automated Selenium regression test suites.
+
+---
+
+## 3. Education
+
+### University of Edinburgh (Edinburgh, United Kingdom)
+- Degree: MSc Artificial Intelligence
+- Period: September 2025 – August 2026
+- Classification: Merit
+- Key Modules: Accelerated Natural Language Processing, Machine Learning Practical, Computer Vision, Advanced Robotics.
+- Dissertation: "LLM-based Agentic Chatbot for the IUPHAR Pharmacology Database" (Supervised by Dr Simon Harding and Dr David Sterratt).
+
+### Vellore Institute of Technology — VIT (Vellore, India)
+- Degree: BTech Computer Science and Engineering
+- Period: September 2021 – July 2025
+- Grade: CGPA 8.71 / 10
+- Key Modules: Artificial Intelligence & Machine Learning, Predictive Analysis & Data Mining, Data Structures & Algorithms, Operating Systems & Computer Networks.
+
+---
+
+## 4. Open-Source Projects & Academic Research
+
+1. LLM-based Agentic Chatbot for the IUPHAR Pharmacology Database (Jan 2026 – Jul 2026)
+   - Repository: https://github.com/Riri0410/GuideToPharmacology
+   - Stack: LangGraph, CrewAI, PostgreSQL MCP Server, NL2SQL, Python.
+   - Summary: Enables pharmacologists and drug-discovery researchers to query the expert-curated IUPHAR Guide to Pharmacology PostgreSQL database in plain English with multi-turn follow-up questions. Benchmarked LangGraph vs CrewAI orchestration and conducted an ethics-approved user study with working researchers, demonstrating faster task completion than the web interface while surfacing insights on verifiable agent trust.
+
+2. Comparative Study of Vision-Language Models for Fashion Description Generation (Jan 2026 – Apr 2026)
+   - Repository: https://github.com/Riri0410/Comparative-Study-of-Vision-Language-Models-for-Fashion-Description-Generation-/tree/main
+   - Stack: CLIP, BLIP, BLIP-2, OFA, LoRA, PyTorch, Multi-GPU, Hugging Face.
+   - Summary: Fine-tuned four general-purpose VLMs on FashionGen using architecture-specific strategies (full fine-tuning for BLIP, LoRA for BLIP-2 and OFA, mapping-network tuning for CLIP + GPT-2). Achieved ~2.5x training speedup via multi-GPU parallelisation and built a unified evaluation harness across CIDEr, BLEU-4, METEOR, ROUGE-L, and CLIP Score.
+
+3. AccessAI — Universal Accessibility Browser Extension (Feb 2026)
+   - Repository: https://github.com/Riri0410/AccessAI-Universal_Accessibility_Browser_Extension/tree/main
+   - Recognition: Top 8 out of 35+ teams at the University of Edinburgh AccessAI Hackathon.
+   - Stack: GPT-4o Vision, OpenAI Whisper, WebSockets Realtime API, Function Calling, Node.js, TypeScript, Chrome Extension.
+   - Summary: Combines a voice-controlled semantic web navigator, a real-time social cue coaching assistant, and an autonomous lecture documentation engine producing TTS-enabled Markdown knowledge cards.
+
+4. Real-Time Traffic Sign Detection System using YOLOv8 (Jun 2024 – Dec 2024)
+   - Repository: https://github.com/Riri0410/Real-Time-Traffic-Sign-Detection-using-YOLOv8
+   - Stack: YOLOv8, Ultralytics, PyTorch, Roboflow, Streamlit.
+   - Summary: Trained YOLOv8 from scratch across 59 traffic sign classes on merged Kaggle and Roboflow datasets and deployed real-time webcam detection via Streamlit.
+
+---
+
+## 5. Technical Capabilities
+
+- AI, Agents & Machine Learning: Generative AI, Agentic AI, LLMs, LlamaIndex (Workflows), LangGraph, LangChain, CrewAI, AutoGen, LangSmith, Model Context Protocol (MCP), RAG, Vector Databases (Pinecone, ChromaDB), PyTorch, scikit-learn, Deep Learning (Transformers, CNNs, RNNs, YOLO), Vision-Language Models (CLIP, BLIP, BLIP-2, OFA), LoRA Fine-tuning, Hugging Face, Claude Code, Agent Harnesses.
+- Languages & Frameworks: Python, TypeScript, Java, FastAPI, Next.js, Apollo GraphQL, Spring Boot, Angular, REST APIs, Streamlit.
+- Cloud & DevOps: Google Cloud Platform (GCP), AWS, Microsoft Azure, DigitalOcean, Docker, CI/CD, GitHub Actions, Linux, Shell Scripting, Agile / Waterfall SDLC.
+- Databases & Tooling: PostgreSQL, SQL, MongoDB, Oracle Database, Selenium, Figma, Bitbucket, Jira, Confluence, Git.
+
+---
+
+## 6. Certifications & Honours
+
+- Anthropic Claude Connector Directory Approval — Authored and owns the production ELIYA Studio MCP server.
+- Finalist, Prodapt AIXplore 2025 (Ingenious Connect Season 11) — Selected among top finalists from 3,000+ company-wide participants.
+- Finalist (Top 8 / 35+ Teams), University of Edinburgh AccessAI Hackathon (2026).
+- Google Cloud Digital Leader — Google Cloud.
+- Generative AI Applications using Vertex AI (Certificate of Merit) — Smart Internz / Google.
+- AWS Academy Cloud Foundations — Amazon Web Services.
+- HackerRank 5-Star Python, 5-Star Java, SQL & Angular (Basic) — https://www.hackerrank.com/profile/p_rishabh2014
+- IELTS Academic — CEFR Level C1 (Band 7.5 / 9.0).
+
+---
+
+## 7. Frequently Asked Questions (Entity Q&A)
+
+Q: Who is Rishabh Prasad?
+A: Rishabh Prasad is an AI Engineer based in the United Kingdom who builds production LLM agents, MCP servers, and multi-modal AI pipelines. He holds an MSc in Artificial Intelligence (Merit) from the University of Edinburgh and works on agentic AI systems at ELIYA GmbH, having previously worked at Prodapt NextGen Labs (R&D) and Sunrise GmbH.
+
+Q: What did Rishabh Prasad build at ELIYA GmbH?
+A: At ELIYA GmbH, Rishabh built a 4-product agentic sales intelligence platform on LlamaIndex Workflows (GTM Agent, ProposalIQ, OutreachIQ, and ReplyIQ) and built/owns the ELIYA Studio MCP server, which is approved for Anthropic's official Claude Connector Directory and used in production by Beliani, alongside AI products for Emperio and Kade & Partner.
+
+Q: Where did Rishabh Prasad study Artificial Intelligence?
+A: Rishabh completed his MSc in Artificial Intelligence (Classification: Merit) at the University of Edinburgh (2025–2026) and earned his BTech in Computer Science and Engineering (CGPA 8.71/10) from Vellore Institute of Technology (VIT Vellore).
+
+Q: How can recruiters or collaborators contact Rishabh Prasad?
+A: Through the encrypted contact form at https://rishabhprasad.dev/#contact or directly on LinkedIn at https://www.linkedin.com/in/prasad-rishabh/.
